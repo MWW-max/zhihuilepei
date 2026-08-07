@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python 从零到精通学习路线图</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --green: #10b981;
+      --ink: #172033;
+      --muted: #64748b;
+      --soft: #eef4ff;
+      --line: #dbe6f7;
+      --card: #ffffff;
+      --bg: #f5f8ff;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,.18), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(245,158,11,.16), transparent 28%),
+        linear-gradient(145deg, #f8fbff 0%, #eef4ff 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      padding: 28px 18px 48px;
+    }
+    a { color: var(--primary); text-decoration: none; font-weight: 700; }
+    a:hover { text-decoration: underline; }
+    .page { max-width: 1280px; margin: 0 auto; }
+    .hero {
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(219,230,247,.9);
+      border-radius: 34px;
+      box-shadow: 0 24px 70px rgba(37,99,235,.13);
+      padding: 38px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, .85fr);
+      gap: 30px;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+    .eyebrow { color: var(--primary); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { font-size: clamp(34px, 5vw, 64px); line-height: 1.08; margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 18px; max-width: 760px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+    .btn {
+      border: none; border-radius: 999px; padding: 13px 20px; cursor: pointer;
+      background: var(--primary); color: #fff; font-size: 16px; font-weight: 800;
+      box-shadow: 0 12px 24px rgba(37,99,235,.22); display: inline-flex; gap: 9px; align-items: center;
+    }
+    .btn.secondary { background: #fff; color: var(--primary); border: 1px solid var(--line); box-shadow: none; }
+    .progress-card { background: linear-gradient(160deg, #1e3a8a, #2563eb); color: #fff; border-radius: 30px; padding: 28px; }
+    .progress-card h2 { font-size: 24px; margin-bottom: 14px; }
+    .progress-number { font-size: 58px; font-weight: 900; line-height: 1; margin: 18px 0 12px; }
+    .progress-bar { height: 16px; background: rgba(255,255,255,.22); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #fbbf24, #34d399); transition: width .25s; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+    .stat { background: rgba(255,255,255,.13); border-radius: 18px; padding: 12px; text-align: center; }
+    .stat strong { display: block; font-size: 22px; }
+    .toolbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 28px 0; }
+    .search { flex: 1 1 320px; display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0 18px; }
+    .search input { border: none; outline: none; flex: 1; padding: 16px 4px; font-size: 16px; background: transparent; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tab { border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 10px 15px; cursor: pointer; font-weight: 800; }
+    .tab.active { color: #fff; background: var(--primary); border-color: var(--primary); }
+    .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .sidebar { position: sticky; top: 20px; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 26px; padding: 18px; box-shadow: 0 12px 36px rgba(37,99,235,.08); }
+    .sidebar h3 { margin-bottom: 10px; }
+    .sidebar a { display: block; padding: 9px 10px; border-radius: 12px; color: var(--muted); font-weight: 800; }
+    .sidebar a:hover { background: var(--soft); color: var(--primary); text-decoration: none; }
+    .stage { background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 30px; padding: 26px; margin-bottom: 24px; box-shadow: 0 16px 44px rgba(37,99,235,.08); }
+    .stage-header { display: flex; gap: 18px; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+    .badge { color: #fff; background: linear-gradient(135deg, var(--primary), #7c3aed); border-radius: 999px; padding: 7px 13px; font-weight: 900; white-space: nowrap; }
+    h2 { font-size: 30px; line-height: 1.25; }
+    .stage-desc { color: var(--muted); margin-top: 6px; }
+    .resources { display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0; }
+    .resource { background: var(--soft); border: 1px solid #d8e5ff; border-radius: 999px; padding: 8px 12px; font-size: 14px; }
+    .days { display: grid; gap: 13px; }
+    .day { border: 1px solid #e5edf9; border-radius: 20px; padding: 16px; display: grid; grid-template-columns: auto 1fr; gap: 14px; background: #fbfdff; }
+    .day.done { background: #f0fdf4; border-color: #bbf7d0; }
+    .day input { width: 22px; height: 22px; margin-top: 4px; accent-color: var(--green); }
+    .day-title { font-weight: 900; font-size: 17px; }
+    .day p { color: var(--muted); margin-top: 3px; }
+    .code-box { margin-top: 10px; background: #0f172a; color: #dbeafe; border-radius: 16px; padding: 14px; overflow-x: auto; font-family: "SFMono-Regular", Consolas, monospace; font-size: 14px; }
+    .note { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 20px; padding: 16px; margin-top: 18px; }
+    .hidden { display: none; }
+    @media (max-width: 920px) { .hero, .layout { grid-template-columns: 1fr; } .sidebar { position: static; } }
+    @media (max-width: 620px) { body { padding: 16px 10px 36px; } .hero, .stage { padding: 22px; border-radius: 24px; } .stats { grid-template-columns: 1fr; } .stage-header { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Python Master Roadmap</div>
+        <h1>零基础到 Python 精通：每日任务 + 项目实战 + 实时进度</h1>
+        <p>这是一份 24 周学习路线：从语法、函数、面向对象开始，逐步完成命令行工具、Web 应用、大型项目，再进入数据分析、爬虫、自动化测试和机器学习。勾选每日任务后会自动保存到浏览器本地，刷新页面也能继续查看进度。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#roadmap"><i class="fas fa-play"></i> 开始学习</a>
+          <button class="btn secondary" id="resetProgress"><i class="fas fa-redo"></i> 重置进度</button>
+        </div>
+      </div>
+      <aside class="progress-card" aria-live="polite">
+        <h2>当前完成进度</h2>
+        <div class="progress-number"><span id="progressPercent">0</span>%</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="stats">
+          <div class="stat"><strong id="doneCount">0</strong>已完成</div>
+          <div class="stat"><strong id="totalCount">0</strong>总任务</div>
+          <div class="stat"><strong id="leftCount">0</strong>待完成</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="toolbar" id="roadmap">
+      <label class="search"><i class="fas fa-search"></i><input id="searchInput" type="search" placeholder="搜索阶段、任务、项目、机器学习、爬虫..."></label>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-filter="all">全部</button>
+        <button class="tab" data-filter="基础">基础</button>
+        <button class="tab" data-filter="项目">项目</button>
+        <button class="tab" data-filter="进阶">进阶</button>
+        <button class="tab" data-filter="数据与AI">数据与AI</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <nav class="sidebar">
+        <h3>阶段导航</h3>
+        <a href="#stage-1">1. 环境与语法</a>
+        <a href="#stage-2">2. 函数与数据结构</a>
+        <a href="#stage-3">3. 文件、异常、面向对象</a>
+        <a href="#stage-4">4. 小项目训练</a>
+        <a href="#stage-5">5. Web 与大型项目</a>
+        <a href="#stage-6">6. 数据分析</a>
+        <a href="#stage-7">7. 爬虫与自动化测试</a>
+        <a href="#stage-8">8. 机器学习</a>
+        <div class="note">建议每天 1.5-3 小时：先看教程，再敲代码，最后写复盘。不要只看视频，一定要提交代码到 Git。</div>
+      </nav>
+
+      <div id="stages"></div>
+    </section>
+  </main>
+
+  <script>
+    const stages = [
+      {
+        id: 'stage-1', tag: '基础', title: '第 1-2 周：环境搭建与 Python 基础语法',
+        desc: '目标：会安装工具、运行脚本，掌握变量、类型、条件、循环和基础调试。',
+        resources: [
+          ['Python 官方教程', 'https://docs.python.org/zh-cn/3/tutorial/'],
+          ['廖雪峰 Python 教程', 'https://www.liaoxuefeng.com/wiki/1016959663602400'],
+          ['VS Code Python 文档', 'https://code.visualstudio.com/docs/python/python-tutorial']
+        ],
+        code: `name = "Ada"\nage = 18\nif age >= 18:\n    print(f"{name} 可以开始独立做项目了")\nelse:\n    print("先完成基础练习")`,
+        days: [
+          ['Day 1', '安装 Python、VS Code、Git；运行第一个 hello.py；理解解释器、脚本、终端。'],
+          ['Day 2', '学习变量、数字、字符串、布尔值；完成 20 个 print 与 f-string 练习。'],
+          ['Day 3', '学习 list、tuple、dict、set；实现一个通讯录的增删查改雏形。'],
+          ['Day 4', '学习 if/elif/else；写成绩评级、BMI 计算器、闰年判断。'],
+          ['Day 5', '学习 for/while、range、break/continue；输出九九乘法表和猜数字游戏。'],
+          ['Day 6', '学习输入 input、类型转换、基础调试；给猜数字游戏加入容错提示。'],
+          ['Day 7', '周复盘：整理语法笔记，完成 50 道基础题，推送到 Git 仓库。'],
+          ['Day 8', '字符串进阶：切片、split、join、replace、正则入门；写日志文本清洗脚本。'],
+          ['Day 9', '列表推导式、字典推导式；重构前面的通讯录代码。'],
+          ['Day 10', '算法小练习：最大值、排序、去重、统计词频；理解时间复杂度直觉。']
+        ]
+      },
+      {
+        id: 'stage-2', tag: '基础', title: '第 3-4 周：函数、模块、包与常用数据结构',
+        desc: '目标：能把重复逻辑封装成函数，理解作用域、参数、返回值，开始写可复用代码。',
+        resources: [
+          ['Python 函数定义', 'https://docs.python.org/zh-cn/3/tutorial/controlflow.html#defining-functions'],
+          ['Real Python Functions', 'https://realpython.com/defining-your-own-python-function/'],
+          ['Python 标准库', 'https://docs.python.org/zh-cn/3/library/']
+        ],
+        code: `def calc_total(items, discount=1):\n    total = sum(price * count for price, count in items)\n    return round(total * discount, 2)\n\nprint(calc_total([(9.9, 3), (15, 2)], discount=0.9))`,
+        days: [
+          ['Day 11', '函数定义、调用、return；把 BMI、成绩评级改写为函数。'],
+          ['Day 12', '默认参数、关键字参数、*args、**kwargs；写一个通用日志函数。'],
+          ['Day 13', '作用域、闭包、lambda；完成数据过滤与排序练习。'],
+          ['Day 14', '模块与包：拆分通讯录项目为 main.py、storage.py、utils.py。'],
+          ['Day 15', '学习 pip、venv、requirements.txt；创建独立虚拟环境。'],
+          ['Day 16', 'collections、datetime、pathlib、json；写日程提醒小工具。'],
+          ['Day 17', '单元测试入门 unittest/pytest；给工具函数写 10 个测试。'],
+          ['Day 18', '代码规范 PEP 8、类型提示；用 ruff/black 整理代码。'],
+          ['Day 19', '练习递归与迭代：阶乘、斐波那契、目录遍历。'],
+          ['Day 20', '阶段项目：命令行记账本，支持新增、查询、统计、导出 JSON。']
+        ]
+      },
+      {
+        id: 'stage-3', tag: '进阶', title: '第 5-6 周：文件处理、异常、面向对象与并发基础',
+        desc: '目标：能读写真实文件，设计类，处理错误，理解并发适用场景。',
+        resources: [
+          ['Python 类', 'https://docs.python.org/zh-cn/3/tutorial/classes.html'],
+          ['异常处理', 'https://docs.python.org/zh-cn/3/tutorial/errors.html'],
+          ['concurrent.futures', 'https://docs.python.org/zh-cn/3/library/concurrent.futures.html']
+        ],
+        code: `class Task:\n    def __init__(self, title):\n        self.title = title\n        self.done = False\n\n    def finish(self):\n        self.done = True\n\ntask = Task("学习面向对象")\ntask.finish()\nprint(task.done)`,
+        days: [
+          ['Day 21', '文件读写 txt/csv/json；实现学习记录导入导出。'],
+          ['Day 22', '异常处理 try/except/else/finally；为记账本加入输入校验。'],
+          ['Day 23', '面向对象：类、对象、属性、方法；设计 Todo、User、Project 类。'],
+          ['Day 24', '继承、组合、多态；实现不同类型任务的提醒方式。'],
+          ['Day 25', '迭代器、生成器；处理大文件时逐行读取并统计。'],
+          ['Day 26', '装饰器入门；写计时器、权限检查、缓存装饰器。'],
+          ['Day 27', '并发基础：threading、asyncio 概念；并发下载多个网页标题。'],
+          ['Day 28', '阶段项目：个人知识库 CLI，支持标签、搜索、Markdown 导出。']
+        ]
+      },
+      {
+        id: 'stage-4', tag: '项目', title: '第 7-10 周：小项目密集训练',
+        desc: '目标：通过 8 个小项目把语法变成解决问题的能力，并学习需求拆解。',
+        resources: [
+          ['Automate the Boring Stuff', 'https://automatetheboringstuff.com/'],
+          ['Python Project Ideas', 'https://realpython.com/tutorials/projects/'],
+          ['GitHub Skills', 'https://skills.github.com/']
+        ],
+        code: `import random\n\nchoices = ["石头", "剪刀", "布"]\ncomputer = random.choice(choices)\nuser = input("出拳：")\nprint(f"电脑：{computer}，你：{user}")`,
+        days: [
+          ['Day 29-30', '项目 1：猜数字/石头剪刀布，练习循环、条件、随机数。'],
+          ['Day 31-32', '项目 2：密码生成器，支持长度、字符集、批量生成。'],
+          ['Day 33-34', '项目 3：批量重命名文件工具，练习 pathlib 与异常处理。'],
+          ['Day 35-36', '项目 4：Excel/CSV 汇总工具，读取多文件并生成统计结果。'],
+          ['Day 37-38', '项目 5：命令行天气查询，调用公开 API 并格式化输出。'],
+          ['Day 39-40', '项目 6：Markdown 博客生成器，把 md 转 HTML。'],
+          ['Day 41-42', '项目 7：番茄钟桌面/命令行应用，加入本地记录。'],
+          ['Day 43-44', '项目 8：本地搜索工具，按关键词搜索文件内容。'],
+          ['Day 45-50', '补全 README、截图、安装说明，为每个项目写复盘与改进清单。']
+        ]
+      },
+      {
+        id: 'stage-5', tag: '项目', title: '第 11-14 周：Web 后端与大型项目开发',
+        desc: '目标：掌握 Flask/FastAPI、数据库、认证、部署，完成一个完整 Web 应用。',
+        resources: [
+          ['FastAPI 官方文档', 'https://fastapi.tiangolo.com/zh/'],
+          ['Flask 官方教程', 'https://flask.palletsprojects.com/en/stable/tutorial/'],
+          ['SQLAlchemy 文档', 'https://docs.sqlalchemy.org/']
+        ],
+        code: `from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get("/tasks")\ndef list_tasks():\n    return [{"title": "完成 FastAPI 入门", "done": False}]`,
+        days: [
+          ['Day 51-53', 'HTTP、REST、JSON、状态码；用 FastAPI 写 5 个接口。'],
+          ['Day 54-56', '数据库 SQLite/PostgreSQL、SQLAlchemy；实现用户和任务表。'],
+          ['Day 57-59', '认证授权：注册、登录、JWT、密码哈希。'],
+          ['Day 60-62', '大型项目结构：routers、schemas、services、tests 分层。'],
+          ['Day 63-65', '前后端联调：用简单 HTML/Fetch 调用 API，展示任务列表。'],
+          ['Day 66-68', '测试与质量：pytest、接口测试、模拟数据库、CI 基础。'],
+          ['Day 69-72', '部署：Dockerfile、环境变量、日志、云服务器或 Render/Railway。'],
+          ['Day 73-80', '大项目：在线学习进度系统，包含课程、阶段、每日任务、进度图表、后台管理。']
+        ]
+      },
+      {
+        id: 'stage-6', tag: '数据与AI', title: '第 15-17 周：数据分析与可视化',
+        desc: '目标：会用 NumPy、Pandas、Matplotlib/Seaborn 完成数据清洗、分析和报告。',
+        resources: [
+          ['Pandas Getting Started', 'https://pandas.pydata.org/docs/getting_started/index.html'],
+          ['NumPy Learn', 'https://numpy.org/learn/'],
+          ['Kaggle Learn', 'https://www.kaggle.com/learn']
+        ],
+        code: `import pandas as pd\n\ndf = pd.read_csv("sales.csv")\nsummary = df.groupby("category")["amount"].sum().sort_values(ascending=False)\nprint(summary.head())`,
+        days: [
+          ['Day 81-83', 'NumPy 数组、切片、广播、统计函数；完成矩阵练习。'],
+          ['Day 84-87', 'Pandas Series/DataFrame、读取 CSV/Excel、缺失值处理。'],
+          ['Day 88-90', '分组聚合、透视表、时间序列；分析一份销售数据。'],
+          ['Day 91-93', 'Matplotlib/Seaborn：柱状图、折线图、热力图、箱线图。'],
+          ['Day 94-96', '数据分析项目：电影评分/电商订单/股票数据分析报告。'],
+          ['Day 97-100', '用 Jupyter Notebook 输出图文并茂的分析结论和业务建议。']
+        ]
+      },
+      {
+        id: 'stage-7', tag: '进阶', title: '第 18-20 周：爬虫、自动化办公与自动化测试',
+        desc: '目标：能合法合规地采集公开数据，自动处理办公任务，并为 Web 应用写自动化测试。',
+        resources: [
+          ['Requests 文档', 'https://requests.readthedocs.io/en/latest/'],
+          ['Beautiful Soup 文档', 'https://www.crummy.com/software/BeautifulSoup/bs4/doc/'],
+          ['Playwright Python', 'https://playwright.dev/python/']
+        ],
+        code: `import requests\nfrom bs4 import BeautifulSoup\n\nhtml = requests.get("https://example.com", timeout=10).text\nsoup = BeautifulSoup(html, "html.parser")\nprint(soup.title.string)`,
+        days: [
+          ['Day 101-103', 'HTTP 请求、headers、robots.txt、限速与合规边界。'],
+          ['Day 104-106', 'BeautifulSoup 解析 HTML；采集公开示例站点标题与链接。'],
+          ['Day 107-109', 'Scrapy/异步爬虫概念；处理分页、去重、断点续爬。'],
+          ['Day 110-112', '自动化办公：openpyxl、python-docx、批量生成报表。'],
+          ['Day 113-115', 'Playwright 自动化测试：定位元素、断言、截图、录制脚本。'],
+          ['Day 116-120', '综合项目：舆情/职位/商品公开信息监控，含数据库、定时任务、可视化。']
+        ]
+      },
+      {
+        id: 'stage-8', tag: '数据与AI', title: '第 21-24 周：机器学习入门到项目落地',
+        desc: '目标：理解监督学习流程，能训练、评估、保存模型，并把模型接入 Web 服务。',
+        resources: [
+          ['scikit-learn User Guide', 'https://scikit-learn.org/stable/user_guide.html'],
+          ['Google Machine Learning Crash Course', 'https://developers.google.com/machine-learning/crash-course'],
+          ['PyTorch Tutorials', 'https://pytorch.org/tutorials/']
+        ],
+        code: `from sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nmodel = RandomForestClassifier().fit(X_train, y_train)\nprint(accuracy_score(y_test, model.predict(X_test)))`,
+        days: [
+          ['Day 121-123', '机器学习概念：特征、标签、训练集、测试集、过拟合。'],
+          ['Day 124-126', 'scikit-learn 流程：数据切分、标准化、训练、评估。'],
+          ['Day 127-129', '分类模型：逻辑回归、决策树、随机森林；比较准确率。'],
+          ['Day 130-132', '回归模型：线性回归、随机森林回归；预测房价或销量。'],
+          ['Day 133-135', '聚类与降维：KMeans、PCA；客户分群案例。'],
+          ['Day 136-138', '模型调参、交叉验证、特征工程、模型持久化 joblib。'],
+          ['Day 139-142', '深度学习入门：PyTorch 张量、神经网络、训练循环。'],
+          ['Day 143-150', '毕业项目：从数据采集、清洗、建模到 FastAPI 推理接口和可视化仪表盘。']
+        ]
+      }
+    ];
+
+    const stagesRoot = document.getElementById('stages');
+    const progressKey = 'python-roadmap-progress-v1';
+    const saved = JSON.parse(localStorage.getItem(progressKey) || '{}');
+
+    function renderStages() {
+      stagesRoot.innerHTML = stages.map((stage, stageIndex) => `
+        <article class="stage" id="${stage.id}" data-tag="${stage.tag}" data-search="${[stage.title, stage.desc, stage.tag, ...stage.days.flat()].join(' ')}">
+          <div class="stage-header">
+            <div>
+              <span class="badge">${stage.tag}</span>
+              <h2>${stage.title}</h2>
+              <p class="stage-desc">${stage.desc}</p>
+            </div>
+            <span class="badge">${stage.days.length} 个每日任务</span>
+          </div>
+          <div class="resources">${stage.resources.map(([name, url]) => `<a class="resource" href="${url}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> ${name}</a>`).join('')}</div>
+          <pre class="code-box"><code>${stage.code}</code></pre>
+          <div class="days">
+            ${stage.days.map((day, dayIndex) => {
+              const id = `${stageIndex}-${dayIndex}`;
+              return `<label class="day" data-task-id="${id}">
+                <input type="checkbox" ${saved[id] ? 'checked' : ''}>
+                <span><span class="day-title">${day[0]}：${day[1].split('；')[0]}</span><p>${day[1]}</p></span>
+              </label>`;
+            }).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function updateProgress() {
+      const checks = Array.from(document.querySelectorAll('.day input'));
+      const done = checks.filter(item => item.checked).length;
+      const total = checks.length;
+      const percent = total ? Math.round(done / total * 100) : 0;
+      document.getElementById('progressPercent').textContent = percent;
+      document.getElementById('progressFill').style.width = `${percent}%`;
+      document.getElementById('doneCount').textContent = done;
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('leftCount').textContent = total - done;
+      document.querySelectorAll('.day').forEach(day => {
+        day.classList.toggle('done', day.querySelector('input').checked);
+      });
+    }
+
+    function bindProgress() {
+      document.querySelectorAll('.day input').forEach(input => {
+        input.addEventListener('change', event => {
+          const id = event.target.closest('.day').dataset.taskId;
+          saved[id] = event.target.checked;
+          localStorage.setItem(progressKey, JSON.stringify(saved));
+          updateProgress();
+        });
+      });
+    }
+
+    function applyFilters() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const active = document.querySelector('.tab.active').dataset.filter;
+      document.querySelectorAll('.stage').forEach(stage => {
+        const matchesTag = active === 'all' || stage.dataset.tag === active;
+        const matchesText = !keyword || stage.dataset.search.toLowerCase().includes(keyword);
+        stage.classList.toggle('hidden', !(matchesTag && matchesText));
+      });
+    }
+
+    renderStages();
+    bindProgress();
+    updateProgress();
+
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    document.getElementById('tabs').addEventListener('click', event => {
+      if (!event.target.classList.contains('tab')) return;
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+      applyFilters();
+    });
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      if (!confirm('确定要清空所有学习进度吗？')) return;
+      localStorage.removeItem(progressKey);
+      document.querySelectorAll('.day input').forEach(input => input.checked = false);
+      Object.keys(saved).forEach(key => delete saved[key]);
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
