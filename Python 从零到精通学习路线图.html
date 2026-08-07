@@ -315,27 +315,42 @@
 
     const stagesRoot = document.getElementById('stages');
     const progressKey = 'python-roadmap-progress-v1';
-    const saved = JSON.parse(localStorage.getItem(progressKey) || '{}');
+    let saved = {};
+
+    try {
+      saved = JSON.parse(localStorage.getItem(progressKey) || '{}');
+    } catch (error) {
+      localStorage.removeItem(progressKey);
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function renderStages() {
       stagesRoot.innerHTML = stages.map((stage, stageIndex) => `
-        <article class="stage" id="${stage.id}" data-tag="${stage.tag}" data-search="${[stage.title, stage.desc, stage.tag, ...stage.days.flat()].join(' ')}">
+        <article class="stage" id="${stage.id}" data-tag="${stage.tag}" data-search="${escapeHtml([stage.title, stage.desc, stage.tag, ...stage.days.flat()].join(' '))}">
           <div class="stage-header">
             <div>
-              <span class="badge">${stage.tag}</span>
-              <h2>${stage.title}</h2>
-              <p class="stage-desc">${stage.desc}</p>
+              <span class="badge">${escapeHtml(stage.tag)}</span>
+              <h2>${escapeHtml(stage.title)}</h2>
+              <p class="stage-desc">${escapeHtml(stage.desc)}</p>
             </div>
             <span class="badge">${stage.days.length} 个每日任务</span>
           </div>
-          <div class="resources">${stage.resources.map(([name, url]) => `<a class="resource" href="${url}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> ${name}</a>`).join('')}</div>
-          <pre class="code-box"><code>${stage.code}</code></pre>
+          <div class="resources">${stage.resources.map(([name, url]) => `<a class="resource" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> ${escapeHtml(name)}</a>`).join('')}</div>
+          <pre class="code-box"><code>${escapeHtml(stage.code)}</code></pre>
           <div class="days">
             ${stage.days.map((day, dayIndex) => {
               const id = `${stageIndex}-${dayIndex}`;
               return `<label class="day" data-task-id="${id}">
                 <input type="checkbox" ${saved[id] ? 'checked' : ''}>
-                <span><span class="day-title">${day[0]}：${day[1].split('；')[0]}</span><p>${day[1]}</p></span>
+                <span><span class="day-title">${escapeHtml(day[0])}：${escapeHtml(day[1].split('；')[0])}</span><p>${escapeHtml(day[1])}</p></span>
               </label>`;
             }).join('')}
           </div>
